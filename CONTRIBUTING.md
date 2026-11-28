@@ -16,8 +16,7 @@
 
 - KiCad **10** (формат файлов `version 20260306`); выгрузки сделаны
   `kicad-cli` 10.0.7.
-- Python 3 — только для `scripts/export_manufacturing.py`, без сторонних
-  зависимостей.
+- Python 3 — для проверок и производственных выгрузок, без сторонних зависимостей.
 
 ## Правила работы
 
@@ -60,6 +59,11 @@ python3 scripts/export_manufacturing.py
 
 Скрипт обновляет `manufacturing/` (Gerber, сверловка, BOM и CPL в формате
 JLCPCB) и `docs/schematic.pdf` (PDF схемы).
+
+На CI `python3 -B scripts/check_manufacturing.py` повторяет выгрузку во
+временный каталог и сравнивает Gerber, Gerber Job, Excellon, BOM и CPL.
+В сравнении пропускаются метки времени генерации. PDF схемы и карты сверловки
+выгружаются для просмотра и остаются вне этого сравнения.
 
 ## Перед pull request
 
