@@ -44004,7 +44004,7 @@
 		(uuid "71a53b18-cca1-41f7-9e34-b217931826f9")
 	)
 	(via
-		(at 129.28 106.09)
+		(at 129.34 106.03)
 		(size 0.45)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -45597,7 +45597,7 @@
 	)
 	(segment
 		(start 123.088 116.5)
-		(end 123.088 115.4)
+		(end 123.088 115.688)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "+3.3V")
@@ -45629,7 +45629,7 @@
 	)
 	(segment
 		(start 119.01 115.4)
-		(end 123.09 115.4)
+		(end 122.8 115.4)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "+3.3V")
@@ -45716,6 +45716,14 @@
 		(uuid "d6abd21c-4451-4f36-95b6-1d51ed0aea9e")
 	)
 	(segment
+		(start 122.8 115.4)
+		(end 123.09 115.4)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "+3.3V")
+		(uuid "e1a43432-e564-4066-87e2-efaede03ed6e")
+	)
+	(segment
 		(start 165.2 50.3)
 		(end 165.2 50.5)
 		(width 0.3)
@@ -45762,6 +45770,14 @@
 		(layer "F.Cu")
 		(net "+3.3V")
 		(uuid "f50b006a-c400-4623-b830-90022e040b89")
+	)
+	(segment
+		(start 123.088 115.688)
+		(end 122.8 115.4)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "+3.3V")
+		(uuid "f644df26-b93d-47fd-a361-3dba77bcbc6c")
 	)
 	(segment
 		(start 172.35 63.64)
@@ -47932,6 +47948,14 @@
 		(uuid "05697b58-10ad-4c83-a24d-4f84d94635e7")
 	)
 	(segment
+		(start 139.65 39.6)
+		(end 139.92 39.33)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "07c6b429-dc05-4069-9cf3-179507109d71")
+	)
+	(segment
 		(start 108 73.63)
 		(end 105.65 71.28)
 		(width 0.5)
@@ -48028,8 +48052,8 @@
 		(uuid "4eda18a5-ffed-47c2-ab96-33e15b88e2f1")
 	)
 	(segment
-		(start 139.65 39.6)
-		(end 139.65 38.722)
+		(start 139.92 39.33)
+		(end 139.92 38.992)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+5V")
@@ -48100,15 +48124,15 @@
 		(uuid "92df0d30-2f8d-437a-a88a-f548eacc4a79")
 	)
 	(segment
-		(start 139.65 38.722)
-		(end 141.072 37.3)
+		(start 139.92 38.992)
+		(end 141.612 37.3)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+5V")
 		(uuid "9988f405-4cb1-4036-a54f-dfd227a64f83")
 	)
 	(segment
-		(start 141.072 37.3)
+		(start 141.612 37.3)
 		(end 176.403 37.3)
 		(width 0.5)
 		(layer "F.Cu")
