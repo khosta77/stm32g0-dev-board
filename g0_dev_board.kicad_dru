@@ -7,3 +7,7 @@
 (rule "MDI100 diff pair gap"
 	(condition "A.NetClass == 'MDI100' && B.NetClass == 'MDI100'")
 	(constraint clearance (min 0.18mm)))
+
+(rule "MDI100 track width"
+    (condition "A.Type == 'Track' && A.NetClass == 'MDI100'")
+    (constraint track_width (min 0.25mm) (max 0.25mm)))
