@@ -29,8 +29,8 @@ Uno_POWER,J803,PinSocket_1x08_P2.54mm_Vertical,C42431840
 Uno_ANALOG,J804,PinSocket_1x06_P2.54mm_Vertical,C40877
 J_LA_L,J805,PinHeader_1x27_P2.54mm_Vertical,
 J_LA_R,J806,PinHeader_1x27_P2.54mm_Vertical,
-JP_IDD,JP101,PinHeader_1x02_P2.54mm_Vertical,C42431798
-JP_STL_PWR,JP201,PinHeader_1x02_P2.54mm_Vertical,C42431798
+JP_IDD,JP101,PinHeader_1x02_P2.54mm_Vertical,
+JP_STL_PWR,JP201,PinHeader_1x02_P2.54mm_Vertical,
 JP_SWD,JP801,PinHeader_2x03_P2.54mm_Vertical,
 GREEN,LD701,LED_0805_2012Metric,C2297
 RED,LD702,LED_0805_2012Metric,C84256
