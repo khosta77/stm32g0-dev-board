@@ -62,7 +62,7 @@
 - [`scripts/export_manufacturing.py`](scripts/export_manufacturing.py) —
   генерация всех выгрузок одной командой
 - [`RULES.md`](RULES.md) — правила расстановки и трассировки платы
-- [`CLAUDE.md`](CLAUDE.md) — состав, соглашения проекта, нюансы для прошивки
+- [`AGENTS.md`](AGENTS.md) — состав, соглашения проекта, нюансы для прошивки
 
 ## Производство
 
