@@ -3,7 +3,7 @@
 
 from collections import defaultdict
 from heapq import heappop, heappush
-from math import cos, dist, sin
+from math import atan2, cos, degrees, dist, sin
 
 from board_geometry import field, items, load_board, pads, point, segments
 
@@ -27,9 +27,15 @@ PAIR_LIMITS = {
     "Ethernet RX": (33.0, 1.27),
 }
 POWER_WIDTHS = {
-    "+5V": 0.4, "+3.3V": 0.3, "+3V3_STL": 0.3, "+3V3_MCU": 0.3,
-    "/ft232rl/VBUS_FT": 0.3, "/st_link/VBUS_STL": 0.3,
+    "+5V": 0.5, "+3.3V": 0.3, "+3V3_STL": 0.3, "+3V3_MCU": 0.3,
+    "/ft232rl/VBUS_FT": 0.5, "/st_link/VBUS_STL": 0.5,
     "Net-(D204-A)": 0.5, "Net-(D301-A)": 0.5,
+}
+# Local escape segments identified by net and unordered endpoints on F.Cu.
+POWER_ESCAPE_WIDTHS = {
+    ("+5V", (152.3, 56.23), (155.0, 56.23)): 0.4,
+    ("/ft232rl/VBUS_FT", (151.92, 46.55), (151.92, 47.46)): 0.3,
+    ("/st_link/VBUS_STL", (119.4, 46.55), (119.4, 47.46)): 0.3,
 }
 
 
@@ -118,7 +124,15 @@ def main() -> int:
     failures.extend(f"{net}: via forbidden by RULES.md §4.4" for net in sorted(via_nets & forbidden))
 
     for track in tracks:
+        dx = track.end[0] - track.start[0]
+        dy = track.end[1] - track.start[1]
+        angle = degrees(atan2(dy, dx))
+        if abs(angle - 45 * round(angle / 45)) > 0.01:
+            failures.append(f"{track.net} {track.start} {track.layer}: off-angle segment")
         minimum = POWER_WIDTHS.get(track.net)
+        if track.layer == "F.Cu":
+            start, end = sorted((track.start, track.end))
+            minimum = POWER_ESCAPE_WIDTHS.get((track.net, start, end), minimum)
         if minimum is not None and track.width < minimum:
             failures.append(f"{track.net} {track.start} {track.layer}: "
                             f"{track.width} mm < {minimum} mm")
