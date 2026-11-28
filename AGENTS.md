@@ -12,13 +12,9 @@
 - Перед изменением файлов схемы или платы убедитесь, что проект закрыт в KiCad
   и в репозитории нет файлов `*.lck`.
 - Для расстановки и трассировки соблюдайте [RULES.md](RULES.md).
-- После правки схемы запустите ERC, после правки платы — DRC. Если менялась
-  схема или плата, проверьте их соответствие через DRC с `--schematic-parity`:
-
-  ```sh
-  kicad-cli sch erc --exit-code-violations -o /tmp/g0-erc.rpt g0_dev_board.kicad_sch
-  kicad-cli pcb drc --schematic-parity --exit-code-violations -o /tmp/g0-drc.rpt g0_dev_board.kicad_pcb
-  ```
+- После правки схемы или платы запустите `bash scripts/check_kicad.sh`.
+  Скрипт проверяет ERC, DRC и соответствие платы схеме. Настройку пути к KiCad
+  и расположение отчётов см. в [CONTRIBUTING.md](CONTRIBUTING.md#проверки-kicad).
 
 ## Состав
 

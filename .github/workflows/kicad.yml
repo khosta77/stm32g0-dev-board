@@ -1,0 +1,35 @@
+name: KiCad checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ERC and DRC
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check schematic and PCB
+        run: |
+          mkdir -p kicad-reports
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp \
+            --volume "$PWD:/project:ro" --volume "$PWD/kicad-reports:/reports" \
+            --workdir /project --entrypoint bash ghcr.io/kicad/kicad:10.0.7-full -ec '
+              config_dir="$HOME/.config/kicad/10.0"
+              mkdir -p "$config_dir"
+              cp /usr/share/kicad/template/{sym,fp}-lib-table "$config_dir/"
+              exec bash scripts/check_kicad.sh /reports
+            '
+      - name: Upload KiCad reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-reports
+          path: kicad-reports/
