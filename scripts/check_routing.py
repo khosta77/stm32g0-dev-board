@@ -24,7 +24,7 @@ PAIR_LIMITS = {
     "FT232 USB": (20.0, 0.5),
     "ST-Link USB": (17.0, 1.27),
     "Ethernet TX": (23.0, 1.27),
-    "Ethernet RX": (33.0, 1.27),
+    "Ethernet RX": (25.0, 0.5),
 }
 POWER_WIDTHS = {
     "+5V": 0.5, "+3.3V": 0.3, "+3V3_STL": 0.3, "+3V3_MCU": 0.3,
