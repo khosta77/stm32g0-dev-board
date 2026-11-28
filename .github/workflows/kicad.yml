@@ -28,6 +28,7 @@ jobs:
               status=0
               bash scripts/check_kicad.sh /reports || status=1
               python3 scripts/check_pinout.py || status=1
+              python3 -B scripts/check_routing.py || status=1
               exit "$status"
             '
       - name: Upload KiCad reports
