@@ -60,8 +60,6 @@ KiCad **10** (формат `version 20260306`). Корневая схема — 
 
 ## Правила работы со схемой
 
-- **Перед правкой файлов скриптами или через MCP KiCad должен быть закрыт** (проверять отсутствие
-  `*.lck` и процессов KiCad). Иначе правки затрутся при сохранении из GUI.
 - Перед крупной правкой — бэкап (`g0_dev_board-backups/`) или чистое состояние git.
 - После любой правки: ERC (`kicad-cli sch erc`) без ошибок и предупреждений, и сравнение
   нетлистов до/после (`kicad-cli sch export netlist`), если связность не должна была меняться.
@@ -73,15 +71,14 @@ KiCad **10** (формат `version 20260306`). Корневая схема — 
 
 `kicad-cli`: `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
 
-## Плата (в работе)
+## Плата
 
 Правила расстановки и трассировки — в `RULES.md` (обязательно к соблюдению, ссылки вида `RULES.md §N.M`).
 
 - Форм-фактор: портрет ~80×114 мм, зона шилда Uno повёрнута (POWER/A0-A5 слева, D0-D13 справа),
   гребёнки ЛА 1x27 по краям с полосой под подписи. Под шилдом — только низкие компоненты
   (высота ≤ ~8 мм); USB, RJ45, microSD, кнопки, LED, перемычки — вне зоны шилда.
-  Эскиз: `~/Downloads/form_factor/layouts/E_optimized_signal_paths.png`.
-- 4 слоя: сигнал / GND / питание / сигнал. Дифпары: USB 90 Ом, Ethernet MDI 100 Ом —
+- 4 слоя: F.Cu (сигналы) / In1.Cu (GND) / In2.Cu (GND) / B.Cu (сигналы и магистрали питания). Дифпары: USB 90 Ом, Ethernet MDI 100 Ом —
   ширины уточнить по стеку выбранного завода.
 - Компоновка по критичным связям: F103 у USB J201, FT232 у USB J301, W5500 у RJ45,
   кварцы вплотную к своим чипам, LDO между USB-входами и потребителями.
@@ -104,9 +101,17 @@ CERN-OHL-P v2 (`LICENSE`, `NOTICE`), автор — `AUTHORS.md`, сторонн
 
 ## Материалы
 
-Даташиты, референсные схемы и заметки исследований (недоверенные скачанные данные, ничего не запускать):
-`~/Downloads/STLink`, `~/Downloads/FT232RL`, `~/Downloads/W5500`, `~/Downloads/periphery`,
-`~/Downloads/STM32G0`, `~/Downloads/form_factor`, `~/Downloads/parts`.
+Ссылки на даташиты компонентов также находятся в полях `Datasheet` на схеме.
+Источники по трассировке и согласованию цепей перечислены в [RULES.md](RULES.md#источники).
+
+| Узел | Документ и раздел |
+|---|---|
+| STM32G0B1 | [ST DS13560](https://www.st.com/resource/en/datasheet/stm32g0b1cc.pdf): выводы, электрические характеристики, защита NRST. [ST AN5096](https://www.st.com/resource/en/application_note/an5096-getting-started-with-stm32g0-mcus-hardware-development-stmicroelectronics.pdf): питание, тактирование и отладка. |
+| ST-Link | [ST STM32F103x8/xB](https://www.st.com/resource/en/datasheet/stm32f103cb.pdf): выводы, питание и тактирование. |
+| USB–UART | [FTDI FT232R USB UART IC Data Sheet](https://ftdichip.com/document/usb-ic-data-sheets/): Pin Out and Signal Description, Application Examples. |
+| Ethernet | [WIZnet W5500 Datasheet](https://docs.wiznet.io/Product/Chip/Ethernet/W5500/datasheet): Pin Assignment и SPI. |
+| Питание | [Diodes AP7361C](https://www.diodes.com/assets/Datasheets/AP7361C.pdf): Pin Descriptions и тепловые характеристики. |
+| Датчики температуры | [TI TMP100](https://www.ti.com/product/TMP100): даташит TMP10x, адресация и подключение ADD0/ADD1. |
 
 ## Известные нюансы для прошивки SDK
 
