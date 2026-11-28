@@ -30,6 +30,7 @@ jobs:
               python3 scripts/check_pinout.py || status=1
               python3 -B scripts/check_routing.py || status=1
               python3 -B scripts/check_return_vias.py || status=1
+              python3 -B scripts/check_manufacturing.py || status=1
               exit "$status"
             '
       - name: Upload KiCad reports

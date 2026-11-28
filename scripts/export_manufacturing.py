@@ -7,6 +7,7 @@ Usage:
 
 import argparse
 import csv
+import os
 import shutil
 import subprocess
 import sys
@@ -19,9 +20,8 @@ PROJECT = "g0_dev_board"
 PCB = ROOT / f"{PROJECT}.kicad_pcb"
 SCH = ROOT / f"{PROJECT}.kicad_sch"
 MFG = ROOT / "manufacturing"
-GERBER_DIR = MFG / "gerber"
 DOCS = ROOT / "docs"
-DEFAULT_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+MACOS_CLI = Path("/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 LAYERS = (
     "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,"
     "F.Mask,B.Mask,Edge.Cuts"
@@ -36,14 +36,15 @@ def run(cli: str, *args: str) -> None:
         raise SystemExit(f"kicad-cli failed: {' '.join(args[:3])}")
 
 
-def export_gerbers(cli: str) -> None:
-    shutil.rmtree(GERBER_DIR, ignore_errors=True)
-    GERBER_DIR.mkdir(parents=True)
+def export_gerbers(cli: str, output: Path) -> None:
+    gerber_dir = output / "gerber"
+    shutil.rmtree(gerber_dir, ignore_errors=True)
+    gerber_dir.mkdir(parents=True)
     run(cli, "pcb", "export", "gerbers", "--layers", LAYERS, "--no-protel-ext",
-        "--subtract-soldermask", "--check-zones", "-o", f"{GERBER_DIR}/", str(PCB))
+        "--subtract-soldermask", "--check-zones", "-o", f"{gerber_dir}/", str(PCB))
     run(cli, "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th",
         "--generate-map", "--map-format", "pdf", "--drill-origin", "absolute",
-        "-o", f"{GERBER_DIR}/", str(PCB))
+        "-o", f"{gerber_dir}/", str(PCB))
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -64,7 +65,7 @@ def ref_key(ref: str) -> tuple[str, int]:
     return prefix, int(number) if number else 0
 
 
-def export_bom(cli: str, tmp: Path) -> set[str]:
+def export_bom(cli: str, tmp: Path, output: Path) -> set[str]:
     raw = tmp / "bom.csv"
     run(cli, "sch", "export", "bom", "--fields", "Reference,Value,Footprint,LCSC,${DNP}",
         "--labels", "Ref,Value,Footprint,LCSC,DNP", "--group-by", "",
@@ -83,11 +84,11 @@ def export_bom(cli: str, tmp: Path) -> set[str]:
         placed.update(refs)
         rows.append([value, ",".join(refs), footprint, lcsc])
     rows.sort(key=lambda r: ref_key(r[1].split(",")[0]))
-    write_csv(MFG / f"BOM-{PROJECT}.csv", ["Comment", "Designator", "Footprint", "LCSC Part #"], rows)
+    write_csv(output / f"BOM-{PROJECT}.csv", ["Comment", "Designator", "Footprint", "LCSC Part #"], rows)
     return placed
 
 
-def export_cpl(cli: str, tmp: Path, placed: set[str]) -> None:
+def export_cpl(cli: str, tmp: Path, placed: set[str], output: Path) -> None:
     raw = tmp / "pos.csv"
     run(cli, "pcb", "export", "pos", "--side", "both", "--format", "csv", "--units", "mm",
         "--exclude-dnp", "-o", str(raw), str(PCB))
@@ -100,7 +101,7 @@ def export_cpl(cli: str, tmp: Path, placed: set[str]) -> None:
         rows.append([ref, row["Val"], row["Package"], f"{float(row['PosX']):.4f}mm",
                      f"{float(row['PosY']):.4f}mm", layer, f"{float(row['Rot']):.1f}"])
     rows.sort(key=lambda r: ref_key(r[0]))
-    write_csv(MFG / f"CPL-{PROJECT}.csv",
+    write_csv(output / f"CPL-{PROJECT}.csv",
               ["Designator", "Val", "Package", "Mid X", "Mid Y", "Layer", "Rotation"], rows)
 
 
@@ -109,17 +110,27 @@ def export_docs(cli: str) -> None:
     run(cli, "sch", "export", "pdf", "-o", str(DOCS / "schematic.pdf"), str(SCH))
 
 
+def default_cli() -> str:
+    return os.environ.get("KICAD_CLI") or shutil.which("kicad-cli") or (
+        str(MACOS_CLI) if MACOS_CLI.is_file() else "kicad-cli"
+    )
+
+
+def export_manufacturing(cli: str, output: Path) -> None:
+    output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        export_gerbers(cli, output)
+        placed = export_bom(cli, tmp, output)
+        export_cpl(cli, tmp, placed, output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--kicad-cli", default=DEFAULT_CLI, help="path to kicad-cli")
+    parser.add_argument("--kicad-cli", default=default_cli(), help="path to kicad-cli")
     args = parser.parse_args()
-    MFG.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmpdir:
-        tmp = Path(tmpdir)
-        export_gerbers(args.kicad_cli)
-        placed = export_bom(args.kicad_cli, tmp)
-        export_cpl(args.kicad_cli, tmp, placed)
+    export_manufacturing(args.kicad_cli, MFG)
     export_docs(args.kicad_cli)
     print(f"outputs written to {MFG.relative_to(ROOT)}/ and {DOCS.relative_to(ROOT)}/")
 
