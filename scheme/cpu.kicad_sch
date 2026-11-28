@@ -9299,7 +9299,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/tlw_th.pdf"
 			(at 63.5 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -9310,7 +9310,7 @@
 				)
 			)
 		)
-		(property "Description" "Перемычка IDD: +3.3V -> +3V3_MCU (джампер 2.54 мм)"
+		(property "Description" "Перемычка IDD: +3.3V -> +3V3_MCU (джампер 2.54 мм). Под шилдом: низкопрофильная стойка 2.54 мм, высота голых штырей от платы не более 6.2 мм."
 			(at 63.5 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -9321,7 +9321,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C42431798"
+		(property "LCSC" ""
 			(at 63.5 40.64 0)
 			(hide yes)
 			(show_name no)

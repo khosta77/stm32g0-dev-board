@@ -5577,7 +5577,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/tlw_th.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5588,7 +5588,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/). Под шилдом: низкопрофильная стойка 2.54 мм, высота голых штырей от платы не более 6.2 мм."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5611,7 +5611,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C42431798"
+		(property "LCSC" ""
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6732,7 +6732,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/tlw_th.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6743,7 +6743,7 @@
 				)
 			)
 		)
-		(property "Description" "Перемычки ST-LINK <-> МК: 1-2 SWCLK, 3-4 SWDIO, 5-6 NRST"
+		(property "Description" "Перемычки ST-LINK <-> МК: 1-2 SWCLK, 3-4 SWDIO, 5-6 NRST. Под шилдом: низкопрофильная стойка 2.54 мм, высота голых штырей от платы не более 6.2 мм."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24192,7 +24192,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/tlw_th.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24203,7 +24203,7 @@
 				)
 			)
 		)
-		(property "Description" "Перемычка IDD: +3.3V -> +3V3_MCU (джампер 2.54 мм)"
+		(property "Description" "Перемычка IDD: +3.3V -> +3V3_MCU (джампер 2.54 мм). Под шилдом: низкопрофильная стойка 2.54 мм, высота голых штырей от платы не более 6.2 мм."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24226,7 +24226,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C42431798"
+		(property "LCSC" ""
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

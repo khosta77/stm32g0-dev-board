@@ -12827,7 +12827,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/tlw_th.pdf"
 			(at 152.4 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -12838,7 +12838,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/). Под шилдом: низкопрофильная стойка 2.54 мм, высота голых штырей от платы не более 6.2 мм."
 			(at 152.4 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -12849,7 +12849,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C42431798"
+		(property "LCSC" ""
 			(at 152.4 228.6 0)
 			(hide yes)
 			(show_name no)
