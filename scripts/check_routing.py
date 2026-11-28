@@ -21,7 +21,7 @@ CRYSTALS = (
     ("U401.31", "Y401.1"), ("U401.30", "Y401.2"),
 )
 PAIR_LIMITS = {
-    "FT232 USB": (20.0, 6.82),
+    "FT232 USB": (20.0, 0.5),
     "ST-Link USB": (17.0, 1.27),
     "Ethernet TX": (23.0, 1.27),
     "Ethernet RX": (33.0, 1.27),
