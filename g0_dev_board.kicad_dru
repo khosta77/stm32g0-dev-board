@@ -11,3 +11,7 @@
 (rule "MDI100 track width"
     (condition "A.Type == 'Track' && A.NetClass == 'MDI100'")
     (constraint track_width (min 0.25mm) (max 0.25mm)))
+
+(rule "MDI RX termination track width"
+    (condition "A.Type == 'Track' && (A.NetName == '/w5500/RXP' || A.NetName == '/w5500/RXN')")
+    (constraint track_width (min 0.30mm) (max 0.30mm)))
