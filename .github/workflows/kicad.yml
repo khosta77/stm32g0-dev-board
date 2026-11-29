@@ -31,6 +31,12 @@ jobs:
               python3 -B scripts/check_routing.py || status=1
               python3 -B scripts/check_return_vias.py || status=1
               python3 -B scripts/check_manufacturing.py || status=1
+              for layer in F.Cu B.Cu In1.Cu In2.Cu; do
+                kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet \
+                  --layers "$layer,Edge.Cuts" -o "/reports/$layer.svg" g0_dev_board.kicad_pcb || status=1
+              done
+              kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet \
+                --layers F.Silkscreen,F.Mask,Edge.Cuts -o /reports/front-labels.svg g0_dev_board.kicad_pcb || status=1
               exit "$status"
             '
       - name: Upload KiCad reports
