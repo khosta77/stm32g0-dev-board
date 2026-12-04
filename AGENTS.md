@@ -111,6 +111,9 @@ CERN-OHL-P v2 (`LICENSE`, `NOTICE`), автор — `AUTHORS.md`, сторонн
 
 ## Известные нюансы для прошивки SDK
 
+Read the [board pinout](docs/pinout.md) and [STM32 SDK integration guide](docs/stm32-sdk.md)
+before assigning firmware pins or configuring board peripherals.
+
 - UCPD dead battery: после сброса на PA8, PB15 (SPI2_MOSI), PD0, PD2 может быть включён Rd ~5.1 кОм;
   в начале инициализации выставить `UCPDx_STROBE` в `SYSCFG_CFGR1`.
 - SPI2 общая для W5500/флэша/SD: мьютекс на шину; SD инициализировать первой
